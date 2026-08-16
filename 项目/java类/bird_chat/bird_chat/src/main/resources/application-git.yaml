@@ -1,0 +1,28 @@
+server:
+  port: 8080
+springdoc:
+  swagger-ui:
+    path: /Swagger
+    enable: true
+  api-docs:
+    path: /api-docs
+    enable: true
+  packages-to-scan: bird_chat.Controller
+
+spring:
+  application:
+    name: bird_chat
+  datasource:
+    url: jdbc:mysql://你的ip和端口/bird_chat?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: 数据库用户名
+    password: 数据库密码
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      minimum-idle: 1
+      maximum-pool-size: 10
+      #下面这个是多久空闲连接会被回收，单位毫秒
+      idle-timeout: 300000
+      #下面是如果连接池满了，后面的连接需求可以等待多久，如果超时，就会判定连接超时，单位毫秒
+      connection-timeout: 10000
+      #每个连接的生命周期，超过这个生命周期之后无论如何，连接都会被销毁
+      max-lifetime: 1200000

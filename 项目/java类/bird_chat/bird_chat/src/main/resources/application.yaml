@@ -1,0 +1,4 @@
+# application.yaml - 只放公共配置
+spring:
+  profiles:
+    active: git
