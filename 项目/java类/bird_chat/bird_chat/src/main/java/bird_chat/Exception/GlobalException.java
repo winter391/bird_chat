@@ -1,5 +1,9 @@
 package bird_chat.Exception;
 
+
+import lombok.Getter;
+
+@Getter
 public class GlobalException extends RuntimeException
 {
     private Integer Code;

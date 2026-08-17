@@ -61,7 +61,7 @@ public class User
 
 
     //用户的注册时间
-    private Date CreateTime;
+    private Date CreatedTime;
 
 
 

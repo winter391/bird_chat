@@ -1,7 +1,11 @@
 package bird_chat.Exception;
 
 
+import bird_chat.Enums.ResultCode;
+import bird_chat.Result.Result;
+import bird_chat.Result.ResultUtils;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseBody;
@@ -11,5 +15,32 @@ import org.springframework.web.bind.annotation.ResponseBody;
 @ResponseBody
 public class MyExceptionHandler
 {
+    //自定义异常处理，用来处理注册功能中抛出的各个异常
+    @ExceptionHandler(GlobalException.class)
+    public Result<?> GlobalExceptionHandler(GlobalException e)
+    {
+        if(e.getCode().equals(ResultCode.failed.getCode()))
+        {
+           return ResultUtils.cunstom(ResultCode.failed.getCode(),e.getMessage());
+        }
+        log.error("捕获到异常：{}",e.toString());
+        return ResultUtils.error();
+    }
 
+
+    //总异常处理器，用来在无法预料的异常出现时进行处理
+    @ExceptionHandler(Exception.class)
+    public Result<?> ExceptionHandler(Exception e)
+    {
+        log.error("捕获到异常:{}",e.toString());
+        return ResultUtils.error();
+    }
+
+    //用来处理其那段传输的DTO数据不合法导致的异常
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public Result<?> validateExceptionHandler(MethodArgumentNotValidException e)
+    {
+        log.error(e.toString());
+        return ResultUtils.invalied();
+    }
 }

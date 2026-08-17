@@ -2,6 +2,7 @@ package bird_chat.Service.Impl;
 
 import bird_chat.DTO.RegisterDto;
 import bird_chat.Entity.User;
+import bird_chat.Enums.ResultCode;
 import bird_chat.Exception.GlobalException;
 import bird_chat.Mapper.UserMapper;
 import bird_chat.Service.UserService;
@@ -22,7 +23,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     {
         if(this.getUserbyUserName(registerDto.getUserName())!=null)
         {
-            throw new GlobalException("用户已存在");
+            throw new GlobalException(ResultCode.failed.getCode(),"用户已存在");
         }
         User user = MyBeanUtils.CopyProperties(registerDto,User.class);
         this.save(user);

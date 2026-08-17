@@ -5,7 +5,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotEmpty;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 @Data()
@@ -13,22 +13,19 @@ import lombok.Data;
 public class RegisterDto
 {
 
-    @Min(3)
-    @Max(30)
+    @Size(min = 3,max = 30)
     @NotEmpty()
     @Schema(description = "用户名")
     private String UserName;
 
-    @Min(9)
-    @Max(30)
+    @Size(min = 9,max = 30)
     @NotEmpty()
     @Schema(description = "用户的密码")
-    private String UserPassword;
+    private String Password;
 
-    @Min(1)
-    @Max(15)
+    @Size(min = 1,max = 15)
     @NotEmpty()
     @Schema(description = "用户的昵称")
-    private String UserNickName;
+    private String NickName;
 
 }
