@@ -6,18 +6,18 @@ import lombok.Getter;
 @Getter
 public class GlobalException extends RuntimeException
 {
-    private Integer Code;
+    private Integer code;
 
-    private String Message;
+    private String message;
 
     public GlobalException(String message)
     {
-        this.Message = message;
+        this.message = message;
     }
 
     public GlobalException(Integer code,String message)
     {
-        this.Code = code;
-        this.Message = message;
+        this.code = code;
+        this.message = message;
     }
 }

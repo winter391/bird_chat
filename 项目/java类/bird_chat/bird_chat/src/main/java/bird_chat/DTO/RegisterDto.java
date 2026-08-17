@@ -16,16 +16,16 @@ public class RegisterDto
     @Size(min = 3,max = 30)
     @NotEmpty()
     @Schema(description = "用户名")
-    private String UserName;
+    private String userName;
 
     @Size(min = 9,max = 30)
     @NotEmpty()
     @Schema(description = "用户的密码")
-    private String Password;
+    private String password;
 
     @Size(min = 1,max = 15)
     @NotEmpty()
     @Schema(description = "用户的昵称")
-    private String NickName;
+    private String nickName;
 
 }
