@@ -14,9 +14,13 @@ public enum ResultCode
 
     error(500,"服务器错误"),
 
-    failed(10000,"失败");
+    failed(10000,"失败"),
 
+    token_expire(10010,"Token失效"),
 
+    not_login(10020,"未登录"),
+
+    wrong_token(10030,"Token错误");
 
     private final Integer code;
     private final String msg;

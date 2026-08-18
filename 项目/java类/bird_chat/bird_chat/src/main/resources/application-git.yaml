@@ -27,7 +27,7 @@ spring:
       #每个连接的生命周期，超过这个生命周期之后无论如何，连接都会被销毁
       max-lifetime: 1200000
 
-JWTPros:
+JWTProps:
   secret: 你的密钥
   #单位分钟
   expiretime: 30

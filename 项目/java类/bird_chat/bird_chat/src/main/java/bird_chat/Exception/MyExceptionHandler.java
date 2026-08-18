@@ -4,6 +4,7 @@ package bird_chat.Exception;
 import bird_chat.Enums.ResultCode;
 import bird_chat.Result.Result;
 import bird_chat.Result.ResultUtils;
+import com.auth0.jwt.exceptions.TokenExpiredException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -24,7 +25,7 @@ public class MyExceptionHandler
            return ResultUtils.cunstom(ResultCode.failed.getCode(),e.getMessage());
         }
         log.error("捕获到异常：{}",e.toString());
-        return ResultUtils.error();
+        return ResultUtils.cunstom(e.getCode(),e.getMessage());
     }
 
 
@@ -43,4 +44,13 @@ public class MyExceptionHandler
         log.error(e.toString());
         return ResultUtils.invalied();
     }
+
+    @ExceptionHandler(TokenExpiredException.class)
+    public Result<?> TokenExpireHandler(TokenExpiredException e)
+    {
+        log.debug("Token过期：{}",e.getMessage());
+        return ResultUtils.token_expire();
+    }
+
+
 }

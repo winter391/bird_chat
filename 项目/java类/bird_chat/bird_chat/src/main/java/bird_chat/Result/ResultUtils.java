@@ -29,4 +29,9 @@ public class ResultUtils
     {
         return new Result<T>(ResultCode.error.getCode(),ResultCode.error.getMsg(),null);
     }
+
+    public static <T>Result<T> token_expire()
+    {
+        return new Result<T>(ResultCode.token_expire.getCode(), ResultCode.token_expire.getMsg(), null);
+    }
 }

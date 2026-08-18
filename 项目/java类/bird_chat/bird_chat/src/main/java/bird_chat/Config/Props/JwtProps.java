@@ -2,17 +2,36 @@ package bird_chat.Config.Props;
 
 import lombok.Getter;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
 
 
-
-@Getter
+@Component
 public class JwtProps
 {
 
-    @Value("${JWTPros.secret}")
+
+    private static String secret;
+
+
     private static Long expireTime;
 
-    @Value("${JWTProps.expiretime}")
-    private static Long expireTimeInMinutes;
 
+    @Value("${JWTProps.secret}")
+    public void setSecret(String secret) {
+        JwtProps.secret = secret;
+    }
+
+
+    @Value("${JWTProps.expiretime}")
+    public void setExpireTime(Long expireTime) {
+        JwtProps.expireTime = expireTime;
+    }
+
+    public static String getSecret() {
+        return secret;
+    }
+
+    public static Long getExpireTime() {
+        return expireTime;
+    }
 }
