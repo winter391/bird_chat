@@ -6,7 +6,7 @@ import lombok.Getter;
 @Getter
 public class UserSession
 {
-    private Long id;
+    private Long terminal;
 
     private String userName;
 

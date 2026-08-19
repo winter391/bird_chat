@@ -28,6 +28,11 @@ spring:
       max-lifetime: 1200000
 
 JWTProps:
-  secret: 你的密钥
-  #单位分钟
-  expiretime: 30
+  accessToken:
+    secret: 自己写的密钥
+    expiretime: 30
+  refreshToken:
+    secret: 自己写的密钥
+    expiretime: 10080
+    #需要注意，这里两个密钥一定要不一样，否则会有安全风险
+

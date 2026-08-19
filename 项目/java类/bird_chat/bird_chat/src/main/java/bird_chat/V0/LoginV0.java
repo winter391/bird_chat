@@ -2,10 +2,12 @@ package bird_chat.V0;
 
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.AllArgsConstructor;
 import lombok.Data;
 
 @Data
 @Schema(description = "作为登录功能后端向前端传输的返回体，用于返回各个Token和它们的过期时间")
+@AllArgsConstructor
 public class LoginV0
 {
     @Schema(description = "准入令牌，持有该令牌可以免登录直接登录")

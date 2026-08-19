@@ -18,6 +18,6 @@ public class SpringInterceptorConfig implements WebMvcConfigurer
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        registry.addInterceptor(tokenVerifyInterceptor).addPathPatterns("/**").excludePathPatterns("/register");//.excludePathPatterns("/register");
+        registry.addInterceptor(tokenVerifyInterceptor).addPathPatterns("/**").excludePathPatterns("/register","/login");//.excludePathPatterns("/register");
     }
 }

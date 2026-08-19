@@ -14,12 +14,12 @@ import java.util.Date;
 @Slf4j
 public class JwtUtil
 {
-    public static String produce_token(UserSession userSession,Long expireTime,String secret)
+    public static String produce_token(UserSession userSession,Long id,Long expireTime,String secret)
     {
         Date date = new Date(System.currentTimeMillis()+expireTime*60*1000);
         Algorithm algorithm = Algorithm.HMAC256(secret);
         return JWT.create()
-                .withAudience(userSession.getId().toString())
+                .withAudience(id.toString())
                 .withClaim("info",JSON.toJSONString(userSession))
                 .withExpiresAt(date)
                 .sign(algorithm);

@@ -10,28 +10,53 @@ public class JwtProps
 {
 
 
-    private static String secret;
+    private static String accessTokenSecret;
 
 
-    private static Long expireTime;
+    private static Long accessTokenExpireTime;
 
 
-    @Value("${JWTProps.secret}")
-    public void setSecret(String secret) {
-        JwtProps.secret = secret;
+    private static String freshTokenSecret;
+
+
+    private static Long freshTokenExpireTime;
+
+    @Value("${JWTProps.accessToken.secret}")
+    public void setAccessTokenSecret(String secret) {
+        JwtProps.accessTokenSecret = secret;
     }
 
 
-    @Value("${JWTProps.expiretime}")
-    public void setExpireTime(Long expireTime) {
-        JwtProps.expireTime = expireTime;
+    @Value("${JWTProps.accessToken.expiretime}")
+    public void setAccessTokenExpireTime(Long expireTime) {
+        JwtProps.accessTokenExpireTime = expireTime;
     }
 
-    public static String getSecret() {
-        return secret;
+
+    @Value("${JWTProps.freshToken.secret}")
+    public void setFreshTokenSecret(String freshTokenSecret) {
+        JwtProps.freshTokenSecret = freshTokenSecret;
     }
 
-    public static Long getExpireTime() {
-        return expireTime;
+
+    @Value("${JWTProps.freshToken.expiretime}")
+    public void setFreshTokenExpireTime(Long freshTokenExpireTime) {
+        JwtProps.freshTokenExpireTime = freshTokenExpireTime;
+    }
+
+    public static String getAccessTokenSecret() {
+        return accessTokenSecret;
+    }
+
+    public static Long getAccessTokenExpireTime() {
+        return accessTokenExpireTime;
+    }
+
+    public static String getFreshTokenSecret() {
+        return freshTokenSecret;
+    }
+
+    public static Long getFreshTokenExpireTime() {
+        return freshTokenExpireTime;
     }
 }

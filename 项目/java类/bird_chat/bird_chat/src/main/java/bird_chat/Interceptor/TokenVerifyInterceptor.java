@@ -29,7 +29,7 @@ public class TokenVerifyInterceptor implements HandlerInterceptor
         {
             throw new GlobalException(ResultCode.not_login.getCode(),ResultCode.not_login.getMsg());
         }
-        if(!JwtUtil.verify_token(token, JwtProps.getSecret()))
+        if(!JwtUtil.verify_token(token, JwtProps.getAccessTokenSecret()))
         {
             throw new GlobalException(ResultCode.wrong_token.getCode(), ResultCode.wrong_token.getMsg());
         }
