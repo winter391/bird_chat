@@ -13,6 +13,7 @@ import lombok.Data;
 public class RegisterDto
 {
 
+
     @Size(min = 3,max = 30)
     @NotEmpty()
     @Schema(description = "用户名")

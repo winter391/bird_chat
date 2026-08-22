@@ -33,13 +33,13 @@ public class JwtProps
     }
 
 
-    @Value("${JWTProps.freshToken.secret}")
+    @Value("${JWTProps.refreshToken.secret}")
     public void setFreshTokenSecret(String freshTokenSecret) {
         JwtProps.freshTokenSecret = freshTokenSecret;
     }
 
 
-    @Value("${JWTProps.freshToken.expiretime}")
+    @Value("${JWTProps.refreshToken.expiretime}")
     public void setFreshTokenExpireTime(Long freshTokenExpireTime) {
         JwtProps.freshTokenExpireTime = freshTokenExpireTime;
     }

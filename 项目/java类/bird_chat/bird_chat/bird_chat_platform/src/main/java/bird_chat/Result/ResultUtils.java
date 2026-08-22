@@ -15,6 +15,11 @@ public class ResultUtils
         return new Result<T>(ResultCode.success.getCode(),ResultCode.success.getMsg(),null);
     }
 
+    public static <T>Result<T> success(T data)
+    {
+        return new Result<T>(ResultCode.success.getCode(),ResultCode.success.getMsg(),data);
+    }
+
     public static <T>Result<T> invalied()
     {
         return new Result<T>(ResultCode.invalid.getCode(),ResultCode.invalid.getMsg(),null);
@@ -23,6 +28,11 @@ public class ResultUtils
     public static <T>Result<T> failed()
     {
         return new Result<T>(ResultCode.failed.getCode(),ResultCode.failed.getMsg(),null);
+    }
+
+    public static <T>Result<T> failed(String msg)
+    {
+        return new Result<T>(ResultCode.failed.getCode(),msg,null);
     }
 
     public static <T>Result<T> error()

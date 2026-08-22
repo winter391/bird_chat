@@ -20,6 +20,11 @@ public class MyExceptionHandler
     @ExceptionHandler(GlobalException.class)
     public Result<?> GlobalExceptionHandler(GlobalException e)
     {
+        if(e.getCode()==null)
+        {
+            log.error("捕获到异常：{}",e.toString());
+            return ResultUtils.failed(e.getMessage());
+        }
         if(e.getCode().equals(ResultCode.failed.getCode()))
         {
            return ResultUtils.cunstom(ResultCode.failed.getCode(),e.getMessage());
