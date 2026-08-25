@@ -3,8 +3,8 @@ package Sender.Impl;
 import Entity.BatchReceiveMessageInfo;
 import Entity.UserInfo;
 import Enums.Terminal;
-import Message.GroupMessage;
-import Message.PrivateMessage;
+import Message.GroupMessageClient;
+import Message.PrivateMessageClient;
 import Redis.RedisString;
 import Sender.sender;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,7 +23,7 @@ public class RedisSender implements sender
 
 
     @Override
-    public <T> void PrivateMessageSend(PrivateMessage<T> Msg)
+    public <T> void PrivateMessageSend(PrivateMessageClient<T> Msg)
     {
         Map<String, UserInfo> RedisMap = new LinkedHashMap<>();
         Long receiverId = Msg.getReceiverId();
@@ -114,7 +114,7 @@ public class RedisSender implements sender
     }
 
     @Override
-    public <T> void GroupMessageSend(GroupMessage<T> Msg)
+    public <T> void GroupMessageSend(GroupMessageClient<T> Msg)
     {
         //构建查询Map，通过构建出来的String语句来在Redis里查询，接收者的的某个终端是否在线
         Map<String, UserInfo> RedisMap = new LinkedHashMap<>();

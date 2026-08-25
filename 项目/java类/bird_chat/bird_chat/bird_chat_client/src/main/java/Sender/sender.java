@@ -1,12 +1,12 @@
 package Sender;
 
-import Message.GroupMessage;
-import Message.PrivateMessage;
+import Message.GroupMessageClient;
+import Message.PrivateMessageClient;
 
 public interface sender
 {
-    public <T> void PrivateMessageSend(PrivateMessage<T> Msg);
+    public <T> void PrivateMessageSend(PrivateMessageClient<T> Msg);
 
-    public <T> void GroupMessageSend(GroupMessage<T> Msg);
+    public <T> void GroupMessageSend(GroupMessageClient<T> Msg);
 
 }

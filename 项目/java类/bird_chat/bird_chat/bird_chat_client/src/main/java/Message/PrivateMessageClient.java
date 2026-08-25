@@ -8,7 +8,7 @@ import lombok.Data;
 import java.util.List;
 
 @Data
-public class PrivateMessage<T>
+public class PrivateMessageClient<T>
 {
     @Schema(description = "消息本体")
     private T msg;

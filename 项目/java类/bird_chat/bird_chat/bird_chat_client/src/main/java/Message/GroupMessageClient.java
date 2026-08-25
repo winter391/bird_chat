@@ -7,7 +7,7 @@ import lombok.Data;
 import java.util.List;
 
 @Data
-public class GroupMessage<T>
+public class GroupMessageClient<T>
 {
     @Schema(description = "消息本体")
     private T msg;
